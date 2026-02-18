@@ -86,43 +86,78 @@ function createUI() {
 
   const root = document.createElement('div');
   root.id = 'media-downloader-root';
-  root.innerHTML = `
-    <div class="md-header">
-      <h3>Media Downloader</h3>
-      <button class="md-close" title="Close">×</button>
-    </div>
-    <div class="md-controls">
-      <button class="md-select-all">Select All</button>
-      <button class="md-deselect-all">Deselect All</button>
-      <button class="md-download" disabled>Download Selected (0)</button>
-      <span class="md-count">0 items found</span>
-    </div>
-    <div class="md-gallery"></div>
-  `;
+  
+  // Create header
+  const header = document.createElement('div');
+  header.className = 'md-header';
+  
+  const title = document.createElement('h3');
+  title.textContent = 'Media Downloader';
+  header.appendChild(title);
+  
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'md-close';
+  closeBtn.title = 'Close';
+  closeBtn.textContent = '×';
+  header.appendChild(closeBtn);
+  
+  root.appendChild(header);
+  
+  // Create controls
+  const controls = document.createElement('div');
+  controls.className = 'md-controls';
+  
+  const selectAllBtn = document.createElement('button');
+  selectAllBtn.className = 'md-select-all';
+  selectAllBtn.textContent = 'Select All';
+  controls.appendChild(selectAllBtn);
+  
+  const deselectAllBtn = document.createElement('button');
+  deselectAllBtn.className = 'md-deselect-all';
+  deselectAllBtn.textContent = 'Deselect All';
+  controls.appendChild(deselectAllBtn);
+  
+  const downloadBtn = document.createElement('button');
+  downloadBtn.className = 'md-download';
+  downloadBtn.textContent = 'Download Selected (0)';
+  downloadBtn.disabled = true;
+  controls.appendChild(downloadBtn);
+  
+  const countSpan = document.createElement('span');
+  countSpan.className = 'md-count';
+  countSpan.textContent = '0 items found';
+  controls.appendChild(countSpan);
+  
+  root.appendChild(controls);
+  
+  // Create gallery
+  const gallery = document.createElement('div');
+  gallery.className = 'md-gallery';
+  root.appendChild(gallery);
 
   document.body.appendChild(root);
 
   // Add event listeners
-  root.querySelector('.md-close').addEventListener('click', () => {
+  closeBtn.addEventListener('click', () => {
     root.style.display = 'none';
   });
 
-  root.querySelector('.md-select-all').addEventListener('click', () => {
+  selectAllBtn.addEventListener('click', () => {
     selectedIndices = new Set(mediaList.map((_, i) => i));
     renderGallery();
   });
 
-  root.querySelector('.md-deselect-all').addEventListener('click', () => {
+  deselectAllBtn.addEventListener('click', () => {
     selectedIndices.clear();
     renderGallery();
   });
 
-  root.querySelector('.md-download').addEventListener('click', () => {
+  downloadBtn.addEventListener('click', () => {
     initiateDownload();
   });
 
   // Make draggable
-  makeDraggable(root, root.querySelector('.md-header'));
+  makeDraggable(root, header);
 
   return root;
 }
