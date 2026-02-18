@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📥 Ultimate Downloader</h1>
+      <p class="subtitle">Download images & videos from any site</p>
+    </header>
+
+    <div class="controls">
+      <button id="scanBtn" class="btn btn-primary">
+        <span class="btn-icon">🔍</span>
+        Scan Page
+      </button>
+      <button id="downloadAllBtn" class="btn btn-secondary" disabled>
+        <span class="btn-icon">⬇️</span>
+        Download All
+      </button>
+    </div>
+
+    <div class="filters">
+      <label class="filter-label">
+        <input type="checkbox" id="filterImages" checked>
+        Images
+      </label>
+      <label class="filter-label">
+        <input type="checkbox" id="filterVideos" checked>
+        Videos
+      </label>
+      <label class="filter-label">
+        <input type="checkbox" id="filterAudio" checked>
+        Audio
+      </label>
+      <label class="filter-label">
+        <input type="checkbox" id="filterDocuments" checked>
+        Docs
+      </label>
+      <label class="filter-label">
+        <input type="number" id="minSize" placeholder="Min size (KB)" min="0">
+      </label>
+    </div>
+
+    <div class="stats">
+      <span id="imageCount">0 images</span>
+      <span id="videoCount">0 videos</span>
+      <span id="audioCount">0 audio</span>
+      <span id="documentCount">0 docs</span>
+    </div>
+
+    <div class="media-list" id="mediaList">
+      <div class="empty-state">
+        <p>Click "Scan Page" to find downloadable media</p>
+      </div>
+    </div>
+
+    <footer>
+      <button id="clearBtn" class="btn btn-text">Clear List</button>
+      <button id="settingsBtn" class="btn btn-text">⚙️ Settings</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

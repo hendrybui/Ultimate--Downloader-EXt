@@ -1,0 +1,32 @@
+{
+  "name": "ultimate-downloader",
+  "version": "1.0.0",
+  "description": "Ultimate All-Site Image & Video Downloader - A browser extension to download images and videos from any website",
+  "main": "background.js",
+  "scripts": {
+    "build": "web-ext build",
+    "lint": "web-ext lint",
+    "run": "web-ext run",
+    "start": "web-ext run",
+    "package": "web-ext build",
+    "generate-icons": "node scripts/generate-icons.js"
+  },
+  "keywords": [
+    "browser-extension",
+    "downloader",
+    "image-downloader",
+    "video-downloader",
+    "chrome-extension",
+    "firefox-extension"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "web-ext": "^9.3.0",
+    "canvas": "^2.11.2"
+  },
+  "webExt": {
+    "sourceDir": ".",
+    "artifactsDir": "./web-ext-artifacts"
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Icons</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .description {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .icon-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .icon-wrapper {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s;
+    }
+    .icon-wrapper:hover {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .icon-title {
+      margin: 0 0 15px 0;
+      color: #555;
+      font-size: 1.1em;
+    }
+    canvas {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      image-rendering: pixelated;
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+    .download-btn:active {
+      transform: translateY(0);
+    }
+    .download-all-btn {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .download-all-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Icon Generator</h1>
+  <p class="description">Click the download button to save each icon, or use "Download All" to save all icons at once.</p>
+  
+  <div id="iconContainer" class="icon-container"></div>
+  
+  <button id="downloadAllBtn" class="download-all-btn">⬇️ Download All Icons</button>
+
+  <script>
+    // Configuration: icon sizes to generate
+    const ICON_SIZES = [16, 32, 48, 128];
+    
+    // Color configuration
+    const COLORS = {
+      gradientStart: '#667eea',
+      gradientEnd: '#764ba2',
+      arrowColor: 'white'
+    };
+
+    /**
+     * Draws a download icon on the provided canvas
+     * @param {HTMLCanvasElement} canvas - The canvas element to draw on
+     * @param {number} size - The size of the icon in pixels
+     */
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, size, size);
+      
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, COLORS.gradientStart);
+      gradient.addColorStop(1, COLORS.gradientEnd);
+      
+      // Draw background circle with slight padding
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2 - 2, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // Configure stroke for download arrow
+      ctx.strokeStyle = COLORS.arrowColor;
+      ctx.lineWidth = size / 16;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      
+      // Draw vertical line (arrow shaft)
+      ctx.beginPath();
+      ctx.moveTo(size/2, size * 0.25);
+      ctx.lineTo(size/2, size * 0.7);
+      ctx.stroke();
+      
+      // Draw arrow head
+      ctx.beginPath();
+      ctx.moveTo(size * 0.35, size * 0.55);
+      ctx.lineTo(size/2, size * 0.7);
+      ctx.lineTo(size * 0.65, size * 0.55);
+      ctx.stroke();
+      
+      // Draw base line
+      ctx.beginPath();
+      ctx.moveTo(size * 0.3, size * 0.8);
+      ctx.lineTo(size * 0.7, size * 0.8);
+      ctx.stroke();
+    }
+
+    /**
+     * Creates a download link and triggers a download
+     * @param {HTMLCanvasElement} canvas - The canvas element to download
+     * @param {string} filename - The filename for the downloaded image
+     */
+    function downloadIcon(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    /**
+     * Creates an icon card with canvas and download button
+     * @param {number} size - The icon size
+     * @returns {HTMLElement} The icon card element
+     */
+    function createIconCard(size) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'icon-wrapper';
+      
+      const title = document.createElement('h3');
+      title.className = 'icon-title';
+      title.textContent = `${size}×${size}`;
+      
+      const canvas = document.createElement('canvas');
+      canvas.id = `icon${size}`;
+      canvas.width = size;
+      canvas.height = size;
+      
+      const downloadBtn = document.createElement('button');
+      downloadBtn.className = 'download-btn';
+      downloadBtn.textContent = `Download ${size}px`;
+      downloadBtn.onclick = () => downloadIcon(canvas, `icon${size}.png`);
+      
+      wrapper.appendChild(title);
+      wrapper.appendChild(canvas);
+      wrapper.appendChild(downloadBtn);
+      
+      return wrapper;
+    }
+
+    /**
+     * Initializes all icons and adds them to the DOM
+     */
+    function initializeIcons() {
+      const container = document.getElementById('iconContainer');
+      
+      ICON_SIZES.forEach(size => {
+        const card = createIconCard(size);
+        container.appendChild(card);
+        
+        const canvas = card.querySelector('canvas');
+        drawIcon(canvas, size);
+      });
+    }
+
+    /**
+     * Downloads all icons with a small delay between each
+     */
+    function downloadAllIcons() {
+      ICON_SIZES.forEach((size, index) => {
+        setTimeout(() => {
+          const canvas = document.getElementById(`icon${size}`);
+          if (canvas) {
+            downloadIcon(canvas, `icon${size}.png`);
+          }
+        }, index * 300); // 300ms delay between downloads
+      });
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIcons();
+      
+      // Set up download all button
+      const downloadAllBtn = document.getElementById('downloadAllBtn');
+      if (downloadAllBtn) {
+        downloadAllBtn.addEventListener('click', downloadAllIcons);
+      }
+    });
+  </script>
+</body>
+</html>
