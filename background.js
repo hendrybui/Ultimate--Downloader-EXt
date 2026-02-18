@@ -57,9 +57,19 @@ async function buildFilename(item, tab) {
     .replace(/[^\w\-]/g, '_')
     .substring(0, 30);
   
-  // Extract extension from URL
+  // Extract extension from URL or use default based on type
   const urlParts = item.url.split('?')[0].split('#')[0];
-  const ext = urlParts.split('.').pop() || 'jpg';
+  const urlExt = urlParts.split('.').pop();
+  let ext;
+  
+  // Validate extension or use type-based default
+  if (urlExt && urlExt.length <= 5 && /^[a-z0-9]+$/i.test(urlExt)) {
+    ext = urlExt;
+  } else {
+    // Default based on media type
+    ext = item.type === 'video' ? 'mp4' : 'jpg';
+  }
+  
   const idx = Math.random().toString(36).substring(2, 6); // short random suffix
 
   // Build filename based on pattern

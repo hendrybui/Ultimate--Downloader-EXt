@@ -212,7 +212,10 @@ function renderGallery() {
   downloadBtn.textContent = `Download Selected (${selectedIndices.size})`;
   downloadBtn.disabled = selectedIndices.size === 0;
 
-  gallery.innerHTML = '';
+  // Clear gallery properly to avoid memory leaks
+  while (gallery.firstChild) {
+    gallery.removeChild(gallery.firstChild);
+  }
 
   displayList.forEach((item, index) => {
     const card = document.createElement('div');

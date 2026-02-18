@@ -12,7 +12,8 @@
   border: 2px solid #0a84ff;
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  z-index: 2147483647;
+  /* Use high z-index to ensure UI appears above most page content */
+  z-index: 999999;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   font-size: 14px;
   display: flex;
