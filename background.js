@@ -52,7 +52,7 @@ async function buildFilename(item, tab) {
   });
 
   const now = new Date();
-  const ts = now.toISOString().replace(/[-:T]/g, '').slice(0, 15); // YYYYMMDDHHMMSS
+  const ts = now.toISOString().replace(/[-:T]/g, '').slice(0, 14); // YYYYMMDDHHMMSS
   const pageTitle = (tab.title || 'page')
     .replace(/[^\w\-]/g, '_')
     .substring(0, 30);

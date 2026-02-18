@@ -8,15 +8,6 @@ let selectedIndices = new Set();
 let downloadProgress = {}; // url -> {status, received, total}
 
 /**
- * Escape HTML to prevent XSS
- */
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-/**
  * 1. Gather media elements
  */
 function collectMedia() {
@@ -32,11 +23,18 @@ function collectMedia() {
     }));
 
   const videos = Array.from(document.querySelectorAll('video'))
-    .filter(v => v.src || v.querySelector('source[src]'))
-    .map(v => ({
-      url: v.src || v.querySelector('source[src]').src,
+    .map(v => {
+      const source = v.querySelector('source[src]');
+      return {
+        element: v,
+        url: v.src || (source ? source.src : null)
+      };
+    })
+    .filter(item => item.url)
+    .map(item => ({
+      url: item.url,
       type: 'video',
-      title: v.title || '',
+      title: item.element.title || '',
     }));
 
   // Remove duplicates by URL
@@ -194,28 +192,69 @@ function renderGallery() {
       card.classList.add(`md-${progress.status}`);
     }
 
-    card.innerHTML = `
-      <div class="md-preview">
-        ${item.type === 'image' 
-          ? `<img src="${escapeHtml(item.url)}" loading="lazy" alt="${escapeHtml(item.title)}">` 
-          : `<video src="${escapeHtml(item.url)}" muted loop preload="metadata"></video>`
-        }
-      </div>
-      <div class="md-info">
-        <input type="checkbox" class="md-checkbox" data-index="${index}" ${selectedIndices.has(index) ? 'checked' : ''}>
-        <span class="md-type">${escapeHtml(item.type)}</span>
-        ${item.title ? `<span class="md-title">${escapeHtml(item.title)}</span>` : ''}
-      </div>
-      ${progress ? `
-        <div class="md-progress-bar">
-          <div class="md-progress-fill" style="width: ${progress.total ? (progress.received / progress.total * 100) : 0}%"></div>
-        </div>
-        <div class="md-status">${escapeHtml(progress.status)}</div>
-      ` : ''}
-    `;
+    // Create preview section using DOM methods for security
+    const preview = document.createElement('div');
+    preview.className = 'md-preview';
+    
+    if (item.type === 'image') {
+      const img = document.createElement('img');
+      img.src = item.url;
+      img.loading = 'lazy';
+      img.alt = item.title;
+      preview.appendChild(img);
+    } else {
+      const video = document.createElement('video');
+      video.src = item.url;
+      video.muted = true;
+      video.loop = true;
+      video.preload = 'metadata';
+      preview.appendChild(video);
+    }
+    card.appendChild(preview);
+
+    // Create info section
+    const info = document.createElement('div');
+    info.className = 'md-info';
+    
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'md-checkbox';
+    checkbox.dataset.index = index;
+    checkbox.checked = selectedIndices.has(index);
+    info.appendChild(checkbox);
+    
+    const typeSpan = document.createElement('span');
+    typeSpan.className = 'md-type';
+    typeSpan.textContent = item.type;
+    info.appendChild(typeSpan);
+    
+    if (item.title) {
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'md-title';
+      titleSpan.textContent = item.title;
+      info.appendChild(titleSpan);
+    }
+    card.appendChild(info);
+
+    // Add progress bar if downloading
+    if (progress) {
+      const progressBar = document.createElement('div');
+      progressBar.className = 'md-progress-bar';
+      
+      const progressFill = document.createElement('div');
+      progressFill.className = 'md-progress-fill';
+      const percentage = progress.total ? Math.round(progress.received / progress.total * 100) : 0;
+      progressFill.style.width = `${percentage}%`;
+      progressBar.appendChild(progressFill);
+      card.appendChild(progressBar);
+      
+      const statusDiv = document.createElement('div');
+      statusDiv.className = 'md-status';
+      statusDiv.textContent = progress.status;
+      card.appendChild(statusDiv);
+    }
 
     // Checkbox handler
-    const checkbox = card.querySelector('.md-checkbox');
     checkbox.addEventListener('change', (e) => {
       e.stopPropagation();
       if (checkbox.checked) {

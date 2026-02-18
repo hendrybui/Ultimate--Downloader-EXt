@@ -20,9 +20,12 @@ async function loadSettings() {
 
 // Save settings
 async function saveSettings() {
+  const downloadFolder = document.getElementById('downloadFolder').value.trim();
+  const namingPattern = document.getElementById('namingPattern').value.trim();
+  
   const settings = {
-    downloadFolder: document.getElementById('downloadFolder').value || defaults.downloadFolder,
-    namingPattern: document.getElementById('namingPattern').value || defaults.namingPattern,
+    downloadFolder: downloadFolder !== '' ? downloadFolder : defaults.downloadFolder,
+    namingPattern: namingPattern !== '' ? namingPattern : defaults.namingPattern,
     showNotifications: document.getElementById('showNotifications').checked
   };
 
