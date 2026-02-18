@@ -8,6 +8,15 @@ let selectedIndices = new Set();
 let downloadProgress = {}; // url -> {status, received, total}
 
 /**
+ * Escape HTML to prevent XSS
+ */
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/**
  * 1. Gather media elements
  */
 function collectMedia() {
@@ -188,20 +197,20 @@ function renderGallery() {
     card.innerHTML = `
       <div class="md-preview">
         ${item.type === 'image' 
-          ? `<img src="${item.url}" loading="lazy" alt="${item.title}">` 
-          : `<video src="${item.url}" muted loop preload="metadata"></video>`
+          ? `<img src="${escapeHtml(item.url)}" loading="lazy" alt="${escapeHtml(item.title)}">` 
+          : `<video src="${escapeHtml(item.url)}" muted loop preload="metadata"></video>`
         }
       </div>
       <div class="md-info">
         <input type="checkbox" class="md-checkbox" data-index="${index}" ${selectedIndices.has(index) ? 'checked' : ''}>
-        <span class="md-type">${item.type}</span>
-        ${item.title ? `<span class="md-title">${item.title}</span>` : ''}
+        <span class="md-type">${escapeHtml(item.type)}</span>
+        ${item.title ? `<span class="md-title">${escapeHtml(item.title)}</span>` : ''}
       </div>
       ${progress ? `
         <div class="md-progress-bar">
           <div class="md-progress-fill" style="width: ${progress.total ? (progress.received / progress.total * 100) : 0}%"></div>
         </div>
-        <div class="md-status">${progress.status}</div>
+        <div class="md-status">${escapeHtml(progress.status)}</div>
       ` : ''}
     `;
 
