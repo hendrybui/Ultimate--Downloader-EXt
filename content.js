@@ -3,6 +3,10 @@
  * Discovers media, renders UI, handles selection and downloads
  */
 
+// Configuration constants
+const MAX_DISPLAY_ITEMS = 150; // Limit displayed items for performance
+const MIN_IMAGE_SIZE = 50; // Minimum width/height for images in pixels
+
 let mediaList = [];
 let selectedIndices = new Set();
 let downloadProgress = {}; // url -> {status, received, total}
@@ -14,7 +18,9 @@ function collectMedia() {
   const imgs = Array.from(document.querySelectorAll('img'))
     .filter(img => {
       const url = img.currentSrc || img.src;
-      return url && url.startsWith('http') && img.naturalWidth > 50 && img.naturalHeight > 50;
+      return url && url.startsWith('http') && 
+             img.naturalWidth > MIN_IMAGE_SIZE && 
+             img.naturalHeight > MIN_IMAGE_SIZE;
     })
     .map(img => ({
       url: img.currentSrc || img.src,
@@ -205,10 +211,10 @@ function renderGallery() {
   const countSpan = root.querySelector('.md-count');
   const downloadBtn = root.querySelector('.md-download');
 
-  // Limit to 150 items for performance
-  const displayList = mediaList.slice(0, 150);
+  // Limit items for performance
+  const displayList = mediaList.slice(0, MAX_DISPLAY_ITEMS);
   
-  countSpan.textContent = `${mediaList.length} items found${mediaList.length > 150 ? ' (showing 150)' : ''}`;
+  countSpan.textContent = `${mediaList.length} items found${mediaList.length > MAX_DISPLAY_ITEMS ? ` (showing ${MAX_DISPLAY_ITEMS})` : ''}`;
   downloadBtn.textContent = `Download Selected (${selectedIndices.size})`;
   downloadBtn.disabled = selectedIndices.size === 0;
 
