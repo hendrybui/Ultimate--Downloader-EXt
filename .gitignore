@@ -12,7 +12,8 @@ Thumbs.db
 
 # IDE files
 .vscode/
-.idea/
+.vscode-settings.json
+idea/
 *.swp
 *.swo
 *~
