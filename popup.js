@@ -6,7 +6,8 @@
 const defaults = {
   downloadFolder: 'media-downloads',
   namingPattern: '{timestamp}_{title}_{random}',
-  showNotifications: true
+  showNotifications: true,
+  uiTheme: 'light'
 };
 
 // Load current settings
@@ -16,6 +17,7 @@ async function loadSettings() {
   document.getElementById('downloadFolder').value = settings.downloadFolder;
   document.getElementById('namingPattern').value = settings.namingPattern;
   document.getElementById('showNotifications').checked = settings.showNotifications;
+  document.getElementById('uiTheme').value = settings.uiTheme;
 }
 
 // Save settings
@@ -26,7 +28,8 @@ async function saveSettings() {
   const settings = {
     downloadFolder: downloadFolder !== '' ? downloadFolder : defaults.downloadFolder,
     namingPattern: namingPattern !== '' ? namingPattern : defaults.namingPattern,
-    showNotifications: document.getElementById('showNotifications').checked
+    showNotifications: document.getElementById('showNotifications').checked,
+    uiTheme: document.getElementById('uiTheme').value
   };
 
   try {

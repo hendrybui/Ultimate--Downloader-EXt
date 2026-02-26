@@ -26,6 +26,17 @@
     </div>
 
     <div class="settings-section">
+      <label for="uiTheme">
+        UI Theme:
+        <span class="help-text">Appearance of the in-page media panel</span>
+      </label>
+      <select id="uiTheme" class="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+
+    <div class="settings-section">
       <label class="checkbox-label">
         <input type="checkbox" id="showNotifications">
         Show download notifications
@@ -44,6 +55,7 @@
       <ul>
         <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> to toggle the media downloader panel</li>
         <li>The panel will automatically discover images and videos on the page</li>
+        <li>Use the search bar and type tabs to filter media</li>
         <li>Select media items and click "Download Selected" to download them</li>
         <li>Download progress will be shown in real-time</li>
       </ul>
